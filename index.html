@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سامانه استعلام مدرک تحصیلی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body {
+    margin:0;
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background:#f2f4f7;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+}
+
+/* ---------- صفحه اول ---------- */
+#p1 h2 {color:#1e3a8a; margin-bottom:20px;}
+#p1 input {width:100%; padding:12px; margin:8px 0; border-radius:6px; border:1px solid #ccc; font-size:16px;}
+#p1 button {width:100%; padding:12px; margin-top:15px; background:#1e3a8a; color:#fff; border:none; border-radius:6px; font-weight:bold; cursor:pointer;}
+
+/* ---------- صفحه دوم ---------- */
+#p2 {display:none; width:100%; height:100vh; display:flex; justify-content:center; align-items:center; flex-direction:column;}
+.spinner {width:60px; height:60px; border:6px solid #e5e7eb; border-top:6px solid #1e3a8a; border-radius:50%; animation: spin 1s linear infinite; margin-bottom:15px;}
+@keyframes spin {0% {transform: rotate(0deg);} 100% {transform: rotate(360deg);}}
+#p2 span {font-size:18px; color:#1e3a8a;}
+
+/* ---------- صفحه سوم ---------- */
+#p3 {display:none; width:100%; min-height:100vh; display:flex; justify-content:center; align-items:center; background: linear-gradient(135deg,#dbeafe,#bfdbfe);}
+.card {
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 35px 25px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+    max-width: 450px;
+    width:90%;
+    text-align:center;
+    color:#1e3a8a;
+    position: relative;
+}
+.card::before {
+    content: "🏛️";
+    font-size:38px;
+    position:absolute;
+    top:-25px;
+    right:20px;
+    background: rgba(255,255,255,0.35);
+    backdrop-filter: blur(8px);
+    border-radius:50%;
+    padding:8px 12px;
+}
+.card h3 {margin-bottom:15px; font-weight:bold; font-size:20px;}
+.card p {font-size:16px; line-height:1.8; margin-bottom:20px;}
+.card hr {border:0; border-top:1px solid #ccc; margin-bottom:20px;}
+.ok {display:flex; justify-content:center; align-items:center; font-weight:bold; color:#065f46; font-size:16px;}
+.ok span {display:inline-block; margin-left:8px; font-size:20px;}
+
+/* موبایل */
+@media(max-width:480px){
+    .card {padding:25px 15px;}
+    .card h3 {font-size:18px;}
+    .card p {font-size:14px;}
+    .ok {font-size:14px;}
+    #p1 input {padding:10px; font-size:16px;}
+    #p1 button {padding:10px; font-size:14px;}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- صفحه اول -->
+<div id="p1">
+    <h2>سامانه استعلام مدرک تحصیلی</h2>
+    <input id="name" placeholder="نام">
+    <input id="family" placeholder="نام خانوادگی">
+    <input id="national" placeholder="کد ملی" type="tel" maxlength="10" pattern="\d{10}" inputmode="numeric">
+    <input id="father" placeholder="نام پدر">
+    <input type="date" id="birth">
+    <button onclick="nextPage()">ثبت</button>
+</div>
+
+<!-- صفحه دوم -->
+<div id="p2">
+    <div class="spinner"></div>
+    <span>لطفاً شکیبا باشید...</span>
+</div>
+
+<!-- صفحه سوم -->
+<div id="p3">
+    <div class="card">
+        <h3>نتیجه استعلام شما</h3>
+        <p id="resultText"></p>
+        <hr>
+        <div class="ok"><span>✔</span> مورد تأیید وزارت بهداشت می‌باشد</div>
+    </div>
+</div>
+
+</div>
+
+<script>
+function nextPage(){
+    const name = document.getElementById("name").value;
+    const family = document.getElementById("family").value;
+    const national = document.getElementById("national").value;
+    const birth = document.getElementById("birth").value;
+
+    if(!name || !family || !national || !birth){
+        alert("لطفاً همه فیلدها را تکمیل کنید");
+        return;
+    }
+
+    document.getElementById("p1").style.display="none";
+    document.getElementById("p2").style.display="flex";
+
+    setTimeout(()=>{
+        document.getElementById("p2").style.display="none";
+        document.getElementById("p3").style.display="flex";
+
+        // فقط نام، نام خانوادگی و کد ملی نمایش داده می‌شود
+        document.getElementById("resultText").innerHTML=
+        `نتیجه استعلام شما مدرک پزشکی با نام: خانم ${name} ${family}<br>
+        شماره ملی: ${national}`;
+    },4000);
+}
+</script>
+
+</body>
+</html>
